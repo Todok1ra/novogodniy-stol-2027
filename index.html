@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1915" />
+  <meta name="description" content="Интерактивное новогоднее меню 2027: 7 рецептов с фото, пересчёт продуктов на гостей, список покупок и таймеры." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎄 Новогодний стол 2027 — Интерактивное меню" />
+  <meta property="og:description" content="7 праздничных блюд с фото, калькулятор гостей, интерактивный список покупок и кухонные таймеры." />
+  <meta property="og:image" content="https://todok1ra.github.io/novogodniy-stol-2027/images/rulet_indeyka_bekon.jpg" />
+  <title>Новогодний стол 2027 — Интерактивное меню</title>
+  <style>
+    :root {
+      --bg: #0b1915;
+      --bg-card: #122620;
+      --bg-card-2: #173028;
+      --bg-elev: #1c3a30;
+      --border: rgba(232, 194, 102, 0.24);
+      --gold: #e8c266;
+      --gold-soft: #f5df9c;
+      --red: #d45252;
+      --text: #f5f2e8;
+      --muted: #b4c2bc;
+      --success: #58c28d;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(201, 70, 70, 0.14), transparent 34%),
+        radial-gradient(circle at 85% 0%, rgba(232, 194, 102, 0.13), transparent 30%),
+        linear-gradient(180deg, #081310 0%, #0d1f1a 55%, #091511 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 18px 96px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--gold-soft);
+      letter-spacing: 0.3px;
+    }
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button, input {
+      font-family: inherit;
+    }
+    .pill-btn, a.pill-btn {
+      background: #142a23;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn:hover, .pill-btn.active {
+      background: #233c2e;
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #162f27, #0e201b);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 3.8vw, 42px);
+      line-height: 1.14;
+      color: var(--gold-soft);
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #e8c266, #cfa13d);
+      color: #16140c;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, filter 0.18s ease;
+      box-shadow: 0 6px 18px rgba(232, 194, 102, 0.24);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+    .btn-secondary {
+      background: #162e26;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background: #1f3c32;
+    }
+
+    /* Countdown & Guests */
+    .hero-side {
+      background: #0b1814;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .countdown-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--gold);
+      text-align: center;
+      font-weight: 600;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .cd-box {
+      background: #122620;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 9px 4px;
+      text-align: center;
+    }
+    .cd-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .guests-control {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 13px;
+    }
+    .guests-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .guests-badge {
+      background: #22382c;
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .guests-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #152c24;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-step-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Toast & Quick Timer row */
+    .utility-strip {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .toast-generator, .quick-timer-box {
+      background: linear-gradient(90deg, rgba(180,62,62,0.16), rgba(232,194,102,0.1));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .quick-timer-box {
+      background: #122620;
+      flex-wrap: wrap;
+    }
+    .strip-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .toast-text {
+      flex: 1;
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+    .qt-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .qt-input {
+      width: 64px;
+      background: #0c1a15;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-size: 13.5px;
+      text-align: center;
+    }
+
+    /* Section headers */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 34px 0 16px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      color: var(--gold-soft);
+    }
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Recipe grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      transition: transform 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+    .card.excluded {
+      opacity: 0.58;
+    }
+    .card-img-wrap {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #173028, #0d1c17);
+      cursor: pointer;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+    .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      color: var(--gold-soft);
+      background: linear-gradient(135deg, #1a352c, #0f201b);
+    }
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(11, 25, 21, 0.92);
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .menu-toggle-chip {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(11, 25, 21, 0.92);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 3;
+    }
+    .menu-toggle-chip.in-menu {
+      background: #173d2c;
+      border-color: var(--success);
+      color: #b7f5d4;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      cursor: pointer;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18.5px;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--muted);
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--gold);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 10px;
+      font-weight: 600;
+    }
+
+    /* Panels & Shopping list */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--success));
+      transition: width 0.2s ease;
+    }
+    .add-item-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .add-item-bar input {
+      flex: 1;
+      min-width: 210px;
+      background: #0c1a15;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    .add-item-bar input::placeholder { color: #7c9189; }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .shop-cat {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .shop-cat h4 {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 7px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1.4;
+      user-select: none;
+      transition: background 0.14s ease;
+    }
+    .check-item:hover { background: rgba(255,255,255,0.045); }
+    .check-item input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--success);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item-text {
+      flex: 1;
+    }
+    .check-item.done .check-item-text {
+      color: var(--muted);
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+    .check-item.hidden-done {
+      display: none;
+    }
+    .del-custom-btn {
+      background: transparent;
+      border: none;
+      color: #cf6b6b;
+      font-size: 16px;
+      line-height: 1;
+      padding: 0 4px;
+      cursor: pointer;
+      opacity: 0.8;
+    }
+    .del-custom-btn:hover { opacity: 1; }
+
+    /* Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .tl-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .tl-card h4 {
+      margin: 0 0 10px;
+      color: var(--gold-soft);
+      font-size: 15.5px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 12, 10, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #10231d;
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.7);
+      position: relative;
+    }
+    .modal-hero {
+      position: relative;
+      height: 255px;
+      overflow: hidden;
+      background: #0b1713;
+    }
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(8, 19, 16, 0.88);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { border-color: var(--gold); color: var(--gold-soft); }
+    .modal-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px 0;
+      flex-wrap: wrap;
+    }
+    .modal-content {
+      padding: 16px 24px 26px;
+    }
+    .modal-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .modal-title-row h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--gold-soft);
+      font-size: 26px;
+    }
+    .modal-cols {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .modal-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 15px;
+    }
+    .modal-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .modal-box h4 {
+      margin: 0;
+      color: var(--gold);
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .step-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      line-height: 1.48;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .step-item:hover { background: rgba(255,255,255,0.04); }
+    .step-num {
+      flex-shrink: 0;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: rgba(232,194,102,0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .step-body { flex: 1; }
+    .step-item.done .step-text {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+    .step-item.done .step-num {
+      background: var(--success);
+      border-color: var(--success);
+      color: #0b1915;
+    }
+    .timer-btn {
+      margin-top: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1c382e;
+      border: 1px solid var(--border);
+      color: var(--gold-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .timer-btn:hover { border-color: var(--gold); background: #25483b; }
+
+    /* Multi-timer dock */
+    .timers-dock {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 65;
+      max-width: calc(100vw - 32px);
+    }
+    .timer-card {
+      background: #173028;
+      border: 1px solid var(--gold);
+      border-radius: 15px;
+      padding: 10px 13px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 270px;
+    }
+    .timer-card.finished {
+      background: #3a1f1f;
+      border-color: #ff8b8b;
+      animation: pulseAlert 1s infinite alternate;
+    }
+    @keyframes pulseAlert {
+      from { transform: scale(1); }
+      to { transform: scale(1.025); }
+    }
+    .t-lbl {
+      font-size: 11px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      font-weight: 700;
+    }
+    .t-time {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .t-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .t-mini-btn {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .t-mini-btn:hover { border-color: var(--gold); color: var(--gold-soft); }
+
+    /* Notification snackbar */
+    .snack {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      background: #1c3d32;
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 80;
+      box-shadow: var(--shadow);
+      max-width: 92vw;
+      text-align: center;
+    }
+    .snack.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero, .utility-strip { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid, .shop-grid, .modal-cols { grid-template-columns: 1fr; }
+      .hero { padding: 22px 18px; }
+      .modal-content { padding: 14px 16px 22px; }
+      .add-item-bar input, .qt-input { font-size: 16px; }
+      .timers-dock { left: 12px; right: 12px; bottom: 12px; }
+      .timer-card { min-width: 0; width: 100%; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      #snow, .topbar, .hero-actions, .utility-strip, .filters, .add-item-bar, .timers-dock, .snack, .menu-toggle-chip {
+        display: none !important;
+      }
+      .hero, .panel, .card, .tl-card, .shop-cat {
+        background: #fff !important;
+        color: #111 !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+      }
+      .hero h1, .section-head h2, .card h3, .shop-cat h4, .tl-card h4 {
+        color: #111 !important;
+      }
+      .card p, .section-head p, .hero p { color: #333 !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">🎄 Новогодний стол 2027</div>
+      <nav class="nav-pills" aria-label="Разделы">
+        <a class="pill-btn js-scroll" href="#recipes">Рецепты</a>
+        <a class="pill-btn js-scroll" href="#shopping">Список покупок</a>
+        <a class="pill-btn js-scroll" href="#timeline">План подготовки</a>
+        <button class="pill-btn" id="shareBtn" type="button">📤 Поделиться</button>
+        <button class="pill-btn" id="printBtn" type="button">🖨 Печать</button>
+        <button class="pill-btn active" id="snowToggle" type="button">❄️ Снег: вкл</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Праздничное меню, которое удобно готовить</h1>
+        <p>
+          Меняй количество гостей и выбирай блюда для своего стола — граммовки в рецептах и общий
+          список покупок пересчитываются мгновенно. Отмечай продукты, добавляй свои покупки и
+          запускай несколько кухонных таймеров одновременно.
+        </p>
+        <div class="hero-actions">
+          <a href="#recipes" class="btn-primary js-scroll">🍽 Перейти к блюдам</a>
+          <button class="btn-secondary" id="randomDishBtn" type="button">🎲 С чего начать готовить?</button>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="countdown-title" id="countdownTitle">До Нового 2027 года</div>
+        <div class="countdown">
+          <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">дней</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">часов</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">минут</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">секунд</div></div>
+        </div>
+
+        <div class="guests-control">
+          <div class="guests-row">
+            <span>Количество гостей</span>
+            <span class="guests-badge"><span id="guestCountLabel">5</span> чел.</span>
+          </div>
+          <div class="guests-slider-wrap">
+            <button type="button" class="icon-step-btn" id="guestMinus" aria-label="Уменьшить количество гостей">−</button>
+            <input type="range" id="guestSlider" min="2" max="16" value="5" aria-label="Количество гостей" />
+            <button type="button" class="icon-step-btn" id="guestPlus" aria-label="Увеличить количество гостей">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="utility-strip">
+      <div class="toast-generator">
+        <div class="toast-text">
+          <span class="strip-label">✨ Новогодний тост или совет шефа</span>
+          <div id="toastDisplay">Нажми «Сгенерировать», чтобы получить праздничный тост или кулинарный лайфхак.</div>
+        </div>
+        <button class="btn-secondary" id="newToastBtn" type="button">🥂 Сгенерировать</button>
+      </div>
+
+      <div class="quick-timer-box">
+        <div>
+          <span class="strip-label">⏲ Быстрый таймер</span>
+          <div style="font-size:13.5px; color:var(--muted);">Свой таймер (мин):</div>
+        </div>
+        <div class="qt-controls">
+          <input type="number" id="customTimerMin" class="qt-input" min="1" max="240" value="10" aria-label="Минуты" />
+          <button class="btn-secondary" id="startCustomTimerBtn" type="button">Старт</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="recipes">
+      <div class="section-head">
+        <div>
+          <h2>Меню стола (<span id="selectedDishesCount">7</span> из <span id="totalDishesCount">7</span> в меню)</h2>
+          <p>Кликни по карточке, чтобы открыть рецепт. Кнопка «В меню ✓» включает или убирает блюдо из списка покупок.</p>
+        </div>
+        <div class="filters" id="filterBar">
+          <button class="pill-btn active" data-filter="all" type="button">Все (7)</button>
+          <button class="pill-btn" data-filter="salad" type="button">Салаты (3)</button>
+          <button class="pill-btn" data-filter="snack" type="button">Закуски (3)</button>
+          <button class="pill-btn" data-filter="hot" type="button">Горячее (1)</button>
+        </div>
+      </div>
+
+      <div class="grid" id="recipeGrid"></div>
+    </section>
+
+    <section id="shopping">
+      <div class="section-head">
+        <div>
+          <h2>Интерактивный список покупок</h2>
+          <p>Рассчитан на <strong id="shopGuestMirror">5</strong> гостей по выбранным блюдам меню.</p>
+        </div>
+        <div class="filters">
+          <button class="pill-btn" id="hideBoughtBtn" type="button">👁 Скрыть купленное: выкл</button>
+          <button class="btn-primary" id="copyShopBtn" type="button">📋 Скопировать список</button>
+          <button class="btn-secondary" id="resetShopBtn" type="button">Сбросить отметки</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="shopProgress"></div></div>
+          <div id="shopStats" style="font-size:13.5px; color:var(--gold-soft); font-weight:700;">0 / 0</div>
+        </div>
+
+        <form class="add-item-bar" id="addCustomForm">
+          <input type="text" id="customItemInput" placeholder="Добавить своё (например: Мандарины — 2 кг, Игристое — 2 бут.)" maxlength="90" />
+          <button class="btn-secondary" type="submit">+ Добавить</button>
+        </form>
+
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="section-head">
+        <div>
+          <h2>План подготовки</h2>
+          <p>Отмечай готовые этапы, чтобы 31 декабря всё прошло спокойно.</p>
+        </div>
+        <button class="btn-secondary" id="resetTimelineBtn" type="button">Сбросить план</button>
+      </div>
+      <div class="timeline-grid" id="timelineGrid"></div>
+    </section>
+  </div>
+
+  <!-- Recipe modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-hero">
+        <img id="modalImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+        <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-nav-bar">
+        <div style="display:flex; gap:8px;">
+          <button class="pill-btn" id="prevRecipeBtn" type="button">← Предыдущее</button>
+          <button class="pill-btn" id="nextRecipeBtn" type="button">Следующее →</button>
+        </div>
+        <button class="pill-btn" id="modalMenuToggleBtn" type="button">В меню ✓</button>
+      </div>
+      <div class="modal-content">
+        <div class="modal-title-row">
+          <h2 id="modalTitle"></h2>
+          <span class="guests-badge" id="modalMeta"></span>
+        </div>
+        <p id="modalDesc" style="color:var(--muted); margin:0; line-height:1.5;"></p>
+
+        <div class="modal-cols">
+          <div class="modal-box">
+            <div class="modal-box-head">
+              <h4>Ингредиенты (<span id="modalGuests">5</span> чел.)</h4>
+              <button class="t-mini-btn" id="resetModalIngBtn" type="button">Сброс</button>
+            </div>
+            <div id="modalIngredients"></div>
+          </div>
+          <div class="modal-box">
+            <div class="modal-box-head">
+              <h4>Шаги (<span id="modalStepProgress">0/0</span>)</h4>
+              <button class="t-mini-btn" id="resetModalStepsBtn" type="button">Сброс</button>
+            </div>
+            <div id="modalSteps"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi-timer dock -->
+  <div class="timers-dock" id="timersDock" aria-live="polite"></div>
+
+  <div class="snack" id="snack" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Safe storage wrapper: never crashes on file://, strict privacy modes, or sandboxed webviews
+      const memoryStore = new Map();
+      const store = {
+        get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw !== null ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return memoryStore.has(key) ? memoryStore.get(key) : fallback;
+          }
+        },
+        set(key, value) {
+          memoryStore.set(key, value);
+          try {
+            window.localStorage.setItem(key, JSON.stringify(value));
+          } catch (e) {
+            // Ignore storage quota / security errors cleanly
+          }
+        }
+      };
+
+      const BASE_SERVINGS = 5;
+
+      const RECIPES = [
+        {
+          id: "french_mistress",
+          title: "Салат «Французская любовница»",
+          emoji: "🍊",
+          category: "salad",
+          catLabel: "Салат",
+          time: "30 мин",
+          img: "images/francuzskaya_lyubovnica.jpg",
+          desc: "Контрастный слоёный салат без изюма: нежная курица, сочный сладкий апельсин, свежая морковь, сыр и хрустящие грецкие орехи.",
+          ingredients: [
+            { shopKey: "chicken", shopCat: "meat", shopName: "Куриное филе", name: "Куриное филе (отварное)", amount: 300, unit: "г" },
+            { shopKey: "orange", shopCat: "veg", shopName: "Апельсины сладкие", name: "Апельсин сладкий (очищенная мякоть)", amount: 2, unit: "шт.", integer: true },
+            { shopKey: "carrot", shopCat: "veg", shopName: "Морковь свежая", name: "Морковь свежая", amount: 2, unit: "шт.", integer: true },
+            { shopKey: "cheese", shopCat: "dairy", shopName: "Сыр твёрдый", name: "Сыр твёрдый", amount: 140, unit: "г" },
+            { shopKey: "walnuts", shopCat: "bakery", shopName: "Грецкие орехи", name: "Грецкие орехи", amount: 70, unit: "г" },
+            { shopKey: "mayo", shopCat: "dairy", shopName: "Майонез", name: "Майонез", amount: 110, unit: "г" },
+            { name: "Соль", amount: 0, unit: "по вкусу" }
+          ],
+          steps: [
+            { text: "Отварите куриное филе в подсоленной воде 20 минут после закипания, остудите прямо в бульоне и нарежьте мелким кубиком.", timerMin: 20, timerLabel: "Варка курицы" },
+            { text: "Очистите апельсины от кожуры и белых плёнок, нарежьте мякоть небольшими кубиками и слегка промокните бумажным полотенцем от лишнего сока." },
+            { text: "Свежую морковь натрите на мелкой тёрке, сыр — на мелкой или средней." },
+            { text: "Подсушите грецкие орехи на сухой сковороде 2–3 минуты и порубите ножом." },
+            { text: "Соберите слоями: курица → сеточка майонеза → кусочки апельсина → морковь → майонез → тёртый сыр → рубленые грецкие орехи. Дайте настояться 1–2 часа." }
+          ]
+        },
+        {
+          id: "sea_tenderness",
+          title: "Салат «Морская нежность»",
+          emoji: "🦐",
+          category: "salad",
+          catLabel: "Салат",
+          time: "20 мин",
+          img: "images/morskaya_nezhnost.jpg",
+          desc: "Лёгкий, сливочный салат с деликатным вкусом — идеально уравновешивает более сытные блюда на столе.",
+          ingredients: [
+            { shopKey: "crab", shopCat: "meat", shopName: "Крабовые палочки (или креветки / кальмары)", name: "Крабовые палочки / креветки / кальмары", amount: 250, unit: "г" },
+            { shopKey: "eggs", shopCat: "dairy", shopName: "Яйца куриные", name: "Яйца куриные (отварные)", amount: 4, unit: "шт.", integer: true },
+            { shopKey: "cheese", shopCat: "dairy", shopName: "Сыр твёрдый", name: "Сыр твёрдый", amount: 110, unit: "г" },
+            { shopKey: "cucumber", shopCat: "veg", shopName: "Огурцы свежие", name: "Огурцы свежие", amount: 2, unit: "шт.", integer: true },
+            { shopKey: "mayo", shopCat: "dairy", shopName: "Майонез", name: "Майонез (или 50/50 со сметаной)", amount: 90, unit: "г" },
+            { shopKey: "caviar", shopCat: "meat", shopName: "Красная икра (для украшения, по желанию)", name: "Красная икра (по желанию)", amount: 40, unit: "г" },
+            { shopKey: "dill", shopCat: "veg", shopName: "Укроп свежий", name: "Укроп свежий", amount: 1, unit: "пучок", integer: true, stepScale: 0.5 },
+            { name: "Соль и молотый перец", amount: 0, unit: "по вкусу" }
+          ],
+          steps: [
+            { text: "Отварите яйца вкрутую 10 минут, остудите в холодной воде и очистите.", timerMin: 10, timerLabel: "Варка яиц" },
+            { text: "Нарежьте крабовые палочки (или отварные кальмары — их варят 2 минуты) мелким кубиком или соломкой." },
+            { text: "Огурцы очистите от толстой кожицы и нарежьте мелким кубиком." },
+            { text: "Натрите яйца и сыр на крупной тёрке, мелко порубите укроп." },
+            { text: "Заправьте майонезом или выложите слоями в прозрачные стаканчики, украсив сверху красной икрой." }
+          ]
+        },
+        {
+          id: "chicken_poppy",
+          title: "Салат «Курочка под кайфом»",
+          emoji: "🍅",
+          category: "salad",
+          catLabel: "Салат",
+          time: "25 мин",
+          img: "images/kurochka_pod_kayfom.jpg",
+          desc: "Популярный праздничный салат с хрустящей «изюминкой» — пищевым маком и чесночными сухариками.",
+          ingredients: [
+            { shopKey: "chicken", shopCat: "meat", shopName: "Куриное филе", name: "Куриное филе (отварное или копчёное)", amount: 300, unit: "г" },
+            { shopKey: "tomatoes", shopCat: "veg", shopName: "Помидоры плотные", name: "Помидоры плотные", amount: 3, unit: "шт.", integer: true },
+            { shopKey: "eggs", shopCat: "dairy", shopName: "Яйца куриные", name: "Яйца куриные (отварные)", amount: 3, unit: "шт.", integer: true },
+            { shopKey: "cheese", shopCat: "dairy", shopName: "Сыр твёрдый", name: "Сыр твёрдый", amount: 140, unit: "г" },
+            { shopKey: "croutons", shopCat: "bakery", shopName: "Сухарики белые", name: "Сухарики белые", amount: 90, unit: "г" },
+            { shopKey: "poppy", shopCat: "bakery", shopName: "Мак пищевой", name: "Мак пищевой", amount: 25, unit: "г" },
+            { shopKey: "garlic", shopCat: "veg", shopName: "Чеснок", name: "Чеснок", amount: 2, unit: "зубч.", integer: true },
+            { shopKey: "mayo", shopCat: "dairy", shopName: "Майонез", name: "Майонез", amount: 110, unit: "г" }
+          ],
+          steps: [
+            { text: "Запарьте мак кипятком на 10 минут и обсушите на мелком сите (или прогрейте сухой мак 1–2 минуты на сковороде).", timerMin: 10, timerLabel: "Запаривание мака" },
+            { text: "Нарежьте курицу кубиками. У помидоров удалите жидкую середину с семенами, плотную мякоть нарежьте кубиками." },
+            { text: "Яйца и сыр натрите на крупной тёрке. Смешайте майонез с пропущенным через пресс чесноком." },
+            { text: "Соберите слоями: курица → чесночный майонез → помидоры → яйца → майонез → сыр → посыпка из мака." },
+            { text: "Сухарики выложите прямо перед подачей, чтобы они остались хрустящими." }
+          ]
+        },
+        {
+          id: "julienne",
+          title: "Тарталетки «Жульен»",
+          emoji: "🍄",
+          category: "snack",
+          catLabel: "Горячая закуска",
+          time: "35 мин",
+          img: "images/tartaletki_zhulyen.jpg",
+          desc: "Горячая ароматная закуска с тянущимся сыром. Начинку удобно сделать заранее, а запечь перед подачей.",
+          ingredients: [
+            { shopKey: "tartlets", shopCat: "bakery", shopName: "Тарталетки песочные", name: "Тарталетки песочные", amount: 12, unit: "шт.", integer: true },
+            { shopKey: "chicken", shopCat: "meat", shopName: "Куриное филе", name: "Куриное филе", amount: 250, unit: "г" },
+            { shopKey: "mushrooms", shopCat: "veg", shopName: "Шампиньоны свежие", name: "Шампиньоны", amount: 280, unit: "г" },
+            { shopKey: "onion", shopCat: "veg", shopName: "Лук репчатый", name: "Лук репчатый", amount: 1, unit: "шт.", integer: true },
+            { shopKey: "cream", shopCat: "dairy", shopName: "Сливки 20%", name: "Сливки 20%", amount: 140, unit: "мл" },
+            { shopKey: "cheese", shopCat: "dairy", shopName: "Сыр твёрдый", name: "Сыр твёрдый", amount: 120, unit: "г" },
+            { shopKey: "butter", shopCat: "dairy", shopName: "Сливочное масло", name: "Сливочное масло", amount: 20, unit: "г" },
+            { shopKey: "flour", shopCat: "bakery", shopName: "Мука пшеничная", name: "Мука пшеничная", amount: 1, unit: "ч. л." },
+            { name: "Растительное масло, соль, перец, мускатный орех", amount: 0, unit: "по вкусу" }
+          ],
+          steps: [
+            { text: "Мелко нарежьте лук, шампиньоны и куриное филе." },
+            { text: "Обжарьте лук на смеси сливочного и растительного масла 3–4 минуты, добавьте грибы и выпарите жидкость (7–8 минут).", timerMin: 8, timerLabel: "Обжарка грибов" },
+            { text: "Добавьте курицу и готовьте ещё 5–6 минут. Посыпьте мукой, перемешайте и прогрейте 1 минуту." },
+            { text: "Влейте сливки, посолите, поперчите, добавьте щепотку мускатного ореха и тушите 3–4 минуты до загустения." },
+            { text: "Разложите начинку по тарталеткам, посыпьте сыром и запекайте при 185 °C 9 минут до румяной корочки.", timerMin: 9, timerLabel: "Запекание жульена" }
+          ]
+        },
+        {
+          id: "mini_burgers",
+          title: "Мини-бургеры с красной рыбой",
+          emoji: "🍔",
+          category: "snack",
+          catLabel: "Холодная закуска",
+          time: "18 мин",
+          img: "images/mini_burgery_ryba.jpg",
+          desc: "Нарядные мини-бургеры на шпажках с творожным сыром, огурцом, авокадо и слабосолёной красной рыбой.",
+          ingredients: [
+            { shopKey: "buns", shopCat: "bakery", shopName: "Мини-булочки для бургеров (или бриоши)", name: "Мини-булочки для бургеров", amount: 10, unit: "шт.", integer: true },
+            { shopKey: "salmon", shopCat: "meat", shopName: "Красная рыба слабосолёная", name: "Красная рыба слабосолёная", amount: 200, unit: "г" },
+            { shopKey: "creamcheese", shopCat: "dairy", shopName: "Творожный сыр", name: "Творожный сыр", amount: 150, unit: "г" },
+            { shopKey: "cucumber", shopCat: "veg", shopName: "Огурцы свежие", name: "Огурец свежий", amount: 1, unit: "шт.", integer: true },
+            { shopKey: "avocado", shopCat: "veg", shopName: "Авокадо спелое (по желанию)", name: "Авокадо спелое (по желанию)", amount: 1, unit: "шт.", integer: true },
+            { shopKey: "lettuce", shopCat: "veg", shopName: "Листья салата (айсберг / латук / рукола)", name: "Листья салата", amount: 1, unit: "пучок", integer: true, stepScale: 0.5 },
+            { shopKey: "lemon", shopCat: "veg", shopName: "Лимон", name: "Лимон (для сока и подачи)", amount: 1, unit: "шт.", integer: true, stepScale: 0.4 },
+            { shopKey: "skewers", shopCat: "bakery", shopName: "Деревянные шпажки для бургеров", name: "Деревянные шпажки", amount: 10, unit: "шт.", integer: true }
+          ],
+          steps: [
+            { text: "Разрежьте мини-булочки пополам и при желании подсушите срезы на сухой сковороде 1 минуту." },
+            { text: "Смешайте творожный сыр с мелко рубленым укропом и несколькими каплями лимонного сока." },
+            { text: "Огурец нарежьте тонкими лентами овощечисткой. Авокадо нарежьте тонкими ломтиками и сбрызните лимоном." },
+            { text: "Соберите: нижняя булочка → творожный сыр → лист салата → огурец и авокадо → ломтик рыбы → верхняя булочка." },
+            { text: "Скрепите каждый мини-бургер шпажкой. Собирайте за 20–30 минут до подачи." }
+          ]
+        },
+        {
+          id: "ham_rolls",
+          title: "Рулетики из ветчины с сыром",
+          emoji: "🧀",
+          category: "snack",
+          catLabel: "Холодная закуска",
+          time: "15 мин",
+          img: "images/ruletiki_vetchina_syr.jpg",
+          desc: "Классическая праздничная закуска: тонкие ломтики ветчины с нежной начинкой из тёртого сыра, яиц, чеснока и свежего укропа.",
+          ingredients: [
+            { shopKey: "ham", shopCat: "meat", shopName: "Ветчина в тонкой нарезке", name: "Ветчина в тонкой нарезке", amount: 280, unit: "г" },
+            { shopKey: "cheese", shopCat: "dairy", shopName: "Сыр твёрдый", name: "Сыр твёрдый или полутвёрдый", amount: 150, unit: "г" },
+            { shopKey: "eggs", shopCat: "dairy", shopName: "Яйца куриные", name: "Яйца куриные (отварные)", amount: 2, unit: "шт.", integer: true },
+            { shopKey: "garlic", shopCat: "veg", shopName: "Чеснок", name: "Чеснок", amount: 2, unit: "зубч.", integer: true },
+            { shopKey: "mayo", shopCat: "dairy", shopName: "Майонез", name: "Майонез (или пополам со сметаной)", amount: 65, unit: "г" },
+            { shopKey: "dill", shopCat: "veg", shopName: "Укроп свежий", name: "Укроп свежий", amount: 1, unit: "пучок", integer: true, stepScale: 0.5 },
+            { shopKey: "lettuce", shopCat: "veg", shopName: "Листья салата (айсберг / латук / рукола)", name: "Листья салата (для подачи)", amount: 1, unit: "пучок", integer: true, stepScale: 0.5 },
+            { name: "Зубочистки / шпажки и чёрный перец", amount: 0, unit: "по вкусу" }
+          ],
+          steps: [
+            { text: "Отварите яйца вкрутую (10 минут), остудите и очистите.", timerMin: 10, timerLabel: "Яйца для рулетиков" },
+            { text: "Натрите сыр и яйца на мелкой тёрке, чтобы начинка получилась нежной и пластичной." },
+            { text: "Добавьте пропущенный через пресс чеснок, мелко рубленый укроп, щепотку перца и майонез, перемешайте." },
+            { text: "На край каждого ломтика ветчины положите полную чайную ложку начинки, плотно сверните рулетиком и при желании скрепите зубочисткой." },
+            { text: "Выложите швом вниз на листья салата и украсьте зеленью." }
+          ]
+        },
+        {
+          id: "turkey_roll",
+          title: "Рулет из индейки в беконе",
+          emoji: "🥓",
+          category: "hot",
+          catLabel: "Главное горячее",
+          time: "1 ч 15 мин",
+          img: "images/rulet_indeyka_bekon.jpg",
+          desc: "Сочное праздничное горячее под хрустящей корочкой бекона с тянущимся сыром, черносливом и зеленью внутри.",
+          ingredients: [
+            { shopKey: "turkey", shopCat: "meat", shopName: "Филе грудки индейки (целый кусок)", name: "Филе грудки индейки (целое)", amount: 950, unit: "г" },
+            { shopKey: "bacon", shopCat: "meat", shopName: "Бекон сырокопчёный (тонкая нарезка)", name: "Бекон сырокопчёный (нарезка)", amount: 220, unit: "г" },
+            { shopKey: "cheese", shopCat: "dairy", shopName: "Сыр твёрдый", name: "Сыр твёрдый или полутвёрдый", amount: 150, unit: "г" },
+            { shopKey: "prunes", shopCat: "bakery", shopName: "Чернослив без косточек", name: "Чернослив без косточек (или шпинат 50 г)", amount: 80, unit: "г" },
+            { shopKey: "garlic", shopCat: "veg", shopName: "Чеснок", name: "Чеснок", amount: 3, unit: "зубч.", integer: true },
+            { shopKey: "parsley", shopCat: "veg", shopName: "Петрушка свежая", name: "Петрушка или укроп", amount: 1, unit: "пучок", integer: true, stepScale: 0.5 },
+            { shopKey: "mustard", shopCat: "bakery", shopName: "Горчица зернистая", name: "Горчица зернистая", amount: 1, unit: "ст. л." },
+            { shopKey: "honey", shopCat: "bakery", shopName: "Мёд (для глазури)", name: "Мёд (для глазури)", amount: 1, unit: "ч. л." },
+            { shopKey: "twine", shopCat: "bakery", shopName: "Кулинарный шпагат и фольга", name: "Кулинарный шпагат, паприка, соль, перец", amount: 1, unit: "набор", fixed: true }
+          ],
+          steps: [
+            { text: "Раскройте филе индейки «книжкой» и аккуратно отбейте через пищевую плёнку до толщины 1–1,5 см." },
+            { text: "Слегка посолите (бекон уже солёный), поперчите, посыпьте паприкой, натрите чесноком и смажьте внутри горчицей." },
+            { text: "Выложите тёртый сыр, нарезанный чернослив (или шпинат) и рубленую зелень, плотно сверните в рулет." },
+            { text: "Разложите полоски бекона внахлёст, оберните рулет со всех сторон и при необходимости зафиксируйте шпагатом." },
+            { text: "Накройте фольгой и запекайте в разогретой до 180 °C духовке 35 минут.", timerMin: 35, timerLabel: "Индейка под фольгой" },
+            { text: "Снимите фольгу (при желании смажьте мёдом) и запекайте ещё 18 минут до золотистой корочки.", timerMin: 18, timerLabel: "Румяная корочка" },
+            { text: "Достаньте рулет и дайте ему отдохнуть 12 минут перед нарезкой, чтобы соки остались внутри.", timerMin: 12, timerLabel: "Отдых рулета" }
+          ]
+        }
+      ];
+
+      const SHOP_CAT_META = [
+        { key: "meat", title: "🥩 Мясо, рыба и птица" },
+        { key: "dairy", title: "🧀 Молочные продукты и яйца" },
+        { key: "veg", title: "🥦 Овощи, фрукты и зелень" },
+        { key: "bakery", title: "🥖 Бакалея, выпечка и мелочи" },
+        { key: "custom", title: "📝 Свои покупки" }
+      ];
+
+      const TIMELINE = [
+        {
+          title: "🗓 30 декабря (или утро 31-го)",
+          tasks: [
+            { id: "t1", text: "Отварить сразу всё куриное филе и яйца" },
+            { id: "t2", text: "Приготовить начинку для «Жульена» и убрать в холодильник" },
+            { id: "t3", text: "Скрутить рулет из индейки в беконе, завернуть в плёнку на ночь" },
+            { id: "t4", text: "Натереть сыр и поджарить грецкие орехи" }
+          ]
+        },
+        {
+          title: "🍽 31 декабря (за 2–3 часа до стола)",
+          tasks: [
+            { id: "t5", text: "Собрать «Французскую любовницу» (с апельсином) и «Морскую нежность»" },
+            { id: "t6", text: "Собрать «Курочку под кайфом» (пока без сухариков!)" },
+            { id: "t13", text: "Скрутить рулетики из ветчины с сыром и убрать под плёнку" },
+            { id: "t7", text: "Наполнить тарталетки жульеном и посыпать сыром" },
+            { id: "t8", text: "За 1 ч 15 мин до подачи поставить рулет из индейки в духовку" }
+          ]
+        },
+        {
+          title: "✨ За 20–30 минут до подачи",
+          tasks: [
+            { id: "t9", text: "Собрать мини-бургеры с красной рыбой и подать рулетики из ветчины" },
+            { id: "t10", text: "Запечь тарталетки «Жульен» (8–10 минут при 185 °C)" },
+            { id: "t11", text: "Добавить сухарики в «Курочку под кайфом»" },
+            { id: "t12", text: "Нарезать отдохнувший рулет из индейки и разлить напитки 🥂" }
+          ]
+        }
+      ];
+
+      const TOASTS = [
+        "Пусть в 2027 году дома всегда пахнет уютом, а рядом будут те, с кем хочется делиться и радостью, и последней тарталеткой!",
+        "За то, чтобы планы сбывались так же красиво и вовремя, как румяная корочка на беконе!",
+        "Совет шефа: если остужать отварную курицу прямо в бульоне, она останется в два раза сочнее в любом салате.",
+        "Пусть новый год будет слоёным только из хороших событий, а все тревоги останутся за порогом уходящего года!",
+        "За вкусную еду, тёплые разговоры и чтобы утром 1 января в холодильнике ждали любимые салаты!",
+        "Совет шефа: сухарики в «Курочку под кайфом» выкладывайте за 10 минут до подачи — так они останутся хрустящими весь вечер.",
+        "Совет шефа: у помидоров для слоёных салатов лучше убрать жидкую середину с семенами чайной ложкой — тогда салат не даст воду."
+      ];
+
+      // State initialization
+      let guests = Number(store.get("ny27_guests", 5)) || 5;
+      guests = Math.min(16, Math.max(2, guests));
+      let activeFilter = "all";
+      let hideBought = Boolean(store.get("ny27_hide_bought", false));
+      let excludedDishes = store.get("ny27_excluded", {});
+      let shopChecked = store.get("ny27_shop_v2", {});
+      let customShopItems = store.get("ny27_custom_shop", []);
+      let tlChecked = store.get("ny27_tl", {});
+      let stepChecked = store.get("ny27_steps", {});
+      let ingChecked = store.get("ny27_ings", {});
+      let currentRecipeId = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function scaleNumber(amount, item) {
+        if (amount === 0) return 0;
+        if (item.fixed) return amount;
+        const factor = item.stepScale
+          ? 1 + (guests - BASE_SERVINGS) * item.stepScale / BASE_SERVINGS
+          : guests / BASE_SERVINGS;
+        return Math.max(0.25, amount * Math.max(0.4, factor));
+      }
+
+      function formatValueAndUnit(val, unit, isInteger) {
+        if (val === 0) return unit;
+        if (unit === "г" || unit === "мл") {
+          const step = val > 60 ? 10 : 5;
+          const rounded = Math.max(5, Math.round(val / step) * step);
+          if (unit === "г" && rounded >= 1000 && rounded % 100 === 0) {
+            const kg = (rounded / 1000).toString().replace(".", ",");
+            return `${kg} кг (${rounded} г)`;
+          }
+          return `${rounded} ${unit}`;
+        }
+        if (isInteger) {
+          return `${Math.max(1, Math.round(val))} ${unit}`;
+        }
+        const half = Math.max(0.5, Math.round(val * 2) / 2);
+        const txt = Number.isInteger(half) ? String(half) : half.toFixed(1).replace(".", ",");
+        return `${txt} ${unit}`;
+      }
+
+      function fmtRecipeIngredient(item) {
+        if (item.amount === 0) return item.unit;
+        const val = scaleNumber(item.amount, item);
+        return formatValueAndUnit(val, item.unit, Boolean(item.integer || item.fixed));
+      }
+
+      function buildAggregatedShopping() {
+        const map = new Map();
+        for (const r of RECIPES) {
+          if (excludedDishes[r.id]) continue;
+          for (const ing of r.ingredients) {
+            if (!ing.shopKey) continue;
+            const scaled = scaleNumber(ing.amount, ing);
+            if (!map.has(ing.shopKey)) {
+              map.set(ing.shopKey, {
+                id: "agg_" + ing.shopKey,
+                cat: ing.shopCat,
+                name: ing.shopName,
+                total: scaled,
+                unit: ing.unit,
+                integer: Boolean(ing.integer),
+                fixed: Boolean(ing.fixed)
+              });
+            } else {
+              const cur = map.get(ing.shopKey);
+              cur.total = cur.fixed ? Math.max(cur.total, scaled) : cur.total + scaled;
+            }
+          }
+        }
+        // Convert garlic cloves into heads in shopping list if needed
+        if (map.has("garlic")) {
+          const g = map.get("garlic");
+          const cloves = Math.max(1, Math.round(g.total));
+          const heads = Math.max(1, Math.ceil(cloves / 6));
+          g.display = `${heads} гол. (~${cloves} зубч.)`;
+        }
+        for (const item of map.values()) {
+          if (!item.display) {
+            item.display = formatValueAndUnit(item.total, item.unit, item.integer || item.fixed);
+          }
+        }
+        return Array.from(map.values());
+      }
+
+      function showSnack(msg) {
+        const el = document.getElementById("snack");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      // Smooth internal navigation (safe on file:// and webviews)
+      document.querySelectorAll(".js-scroll").forEach(link => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (href && href.startsWith("#")) {
+            const target = document.querySelector(href);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+      });
+
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+      document.getElementById("shareBtn").addEventListener("click", async () => {
+        const shareUrl = window.location.protocol.startsWith("http")
+          ? window.location.href
+          : "https://todok1ra.github.io/novogodniy-stol-2027/";
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "🎄 Новогодний стол 2027 — Меню и рецепты",
+              text: "Праздничное меню с фото, калькулятором гостей и списком покупок:",
+              url: shareUrl
+            });
+            return;
+          } catch (e) {
+            if (e && e.name === "AbortError") return;
+          }
+        }
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try { await navigator.clipboard.writeText(shareUrl); copied = true; } catch (e) {}
+        }
+        if (!copied) copied = fallbackCopyText(shareUrl);
+        showSnack(copied ? "🔗 Ссылка скопирована!" : shareUrl);
+      });
+
+      // Countdown to New Year 2027
+      function updateCountdown() {
+        const now = new Date();
+        const targetYear = now.getFullYear() >= 2027 ? now.getFullYear() + 1 : 2027;
+        document.getElementById("countdownTitle").textContent = `До Нового ${targetYear} года`;
+        const target = new Date(targetYear, 0, 1, 0, 0, 0);
+        let diff = Math.max(0, Math.floor((target - now) / 1000));
+        const d = Math.floor(diff / 86400); diff %= 86400;
+        const h = Math.floor(diff / 3600); diff %= 3600;
+        const m = Math.floor(diff / 60);
+        const s = diff % 60;
+        document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Recipes rendering
+      function updateSelectedCount() {
+        const selected = RECIPES.filter(r => !excludedDishes[r.id]).length;
+        document.getElementById("selectedDishesCount").textContent = String(selected);
+        const totalEl = document.getElementById("totalDishesCount");
+        if (totalEl) totalEl.textContent = String(RECIPES.length);
+      }
+
+      function renderRecipes() {
+        updateSelectedCount();
+        const grid = document.getElementById("recipeGrid");
+        const list = activeFilter === "all" ? RECIPES : RECIPES.filter(r => r.category === activeFilter);
+
+        grid.innerHTML = list.map(r => {
+          const inMenu = !excludedDishes[r.id];
+          return `
+            <article class="card ${inMenu ? "" : "excluded"}" data-id="${r.id}">
+              <div class="card-img-wrap" data-open="${r.id}">
+                <img src="${escapeHtml(r.img)}" alt="${escapeHtml(r.title)}" loading="lazy" />
+                <span class="tag">${escapeHtml(r.catLabel)}</span>
+                <button type="button" class="menu-toggle-chip ${inMenu ? "in-menu" : ""}" data-toggle-menu="${r.id}">
+                  ${inMenu ? "В меню ✓" : "+ В меню"}
+                </button>
+              </div>
+              <div class="card-body" data-open="${r.id}">
+                <h3>${escapeHtml(r.title)}</h3>
+                <p>${escapeHtml(r.desc)}</p>
+                <div class="card-meta">
+                  <span>⏱ ${escapeHtml(r.time)}</span>
+                  <span>Открыть рецепт →</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("img").forEach(img => {
+          img.addEventListener("error", () => {
+            const card = img.closest(".card");
+            const rec = RECIPES.find(x => x.id === (card && card.dataset.id));
+            const wrap = img.parentElement;
+            img.remove();
+            const fb = document.createElement("div");
+            fb.className = "img-fallback";
+            fb.textContent = rec ? rec.emoji : "🍽";
+            wrap.prepend(fb);
+          }, { once: true });
+        });
+      }
+
+      document.getElementById("recipeGrid").addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest("[data-toggle-menu]");
+        if (toggleBtn) {
+          e.stopPropagation();
+          toggleDishInMenu(toggleBtn.dataset.toggleMenu);
+          return;
+        }
+        const opener = e.target.closest("[data-open]");
+        if (opener) {
+          openModal(opener.dataset.open);
+        }
+      });
+
+      function toggleDishInMenu(recipeId) {
+        if (excludedDishes[recipeId]) {
+          delete excludedDishes[recipeId];
+          showSnack("Блюдо добавлено в меню и список покупок");
+        } else {
+          excludedDishes[recipeId] = true;
+          showSnack("Блюдо убрано из списка покупок");
+        }
+        store.set("ny27_excluded", excludedDishes);
+        renderRecipes();
+        renderShopping();
+        if (currentRecipeId === recipeId) {
+          syncModalMenuButton(recipeId);
+        }
+      }
+
+      // Shopping rendering & in-place checkbox updates
+      function updateShopStats() {
+        const checkboxes = document.querySelectorAll("#shopGrid input[type='checkbox']");
+        let total = checkboxes.length;
+        let done = 0;
+        checkboxes.forEach(cb => { if (cb.checked) done++; });
+        document.getElementById("shopStats").textContent = `${done} / ${total}`;
+        document.getElementById("shopProgress").style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+      }
+
+      function renderShopping() {
+        const grid = document.getElementById("shopGrid");
+        const agg = buildAggregatedShopping();
+        const blocks = [];
+
+        for (const cat of SHOP_CAT_META) {
+          if (cat.key === "custom") {
+            if (!customShopItems.length) continue;
+            const customHtml = customShopItems.map(ci => {
+              const isDone = Boolean(shopChecked[ci.id]);
+              return `
+                <label class="check-item ${isDone ? "done" : ""} ${hideBought && isDone ? "hidden-done" : ""}">
+                  <input type="checkbox" data-sid="${escapeHtml(ci.id)}" ${isDone ? "checked" : ""} />
+                  <span class="check-item-text">${escapeHtml(ci.text)}</span>
+                  <button type="button" class="del-custom-btn" data-del-custom="${escapeHtml(ci.id)}" title="Удалить">×</button>
+                </label>
+              `;
+            }).join("");
+            blocks.push(`<div class="shop-cat"><h4>${cat.title}</h4>${customHtml}</div>`);
+            continue;
+          }
+
+          const catItems = agg.filter(x => x.cat === cat.key);
+          if (!catItems.length) continue;
+          const itemsHtml = catItems.map(it => {
+            const isDone = Boolean(shopChecked[it.id]);
+            return `
+              <label class="check-item ${isDone ? "done" : ""} ${hideBought && isDone ? "hidden-done" : ""}">
+                <input type="checkbox" data-sid="${escapeHtml(it.id)}" ${isDone ? "checked" : ""} />
+                <span class="check-item-text"><strong>${escapeHtml(it.name)}</strong> — <span data-shop-amt="${escapeHtml(it.id)}">${escapeHtml(it.display)}</span></span>
+              </label>
+            `;
+          }).join("");
+          blocks.push(`<div class="shop-cat"><h4>${cat.title}</h4>${itemsHtml}</div>`);
+        }
+
+        if (!blocks.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); text-align:center; padding:18px;">Выберите хотя бы одно блюдо в меню или добавьте свои покупки выше.</div>`;
+        } else {
+          grid.innerHTML = blocks.join("");
+        }
+        updateShopStats();
+      }
+
+      document.getElementById("shopGrid").addEventListener("change", (e) => {
+        const cb = e.target.closest("input[data-sid]");
+        if (!cb) return;
+        const id = cb.dataset.sid;
+        shopChecked[id] = cb.checked;
+        store.set("ny27_shop_v2", shopChecked);
+        const row = cb.closest(".check-item");
+        if (row) {
+          row.classList.toggle("done", cb.checked);
+          row.classList.toggle("hidden-done", hideBought && cb.checked);
+        }
+        updateShopStats();
+      });
+
+      document.getElementById("shopGrid").addEventListener("click", (e) => {
+        const delBtn = e.target.closest("[data-del-custom]");
+        if (!delBtn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const id = delBtn.dataset.delCustom;
+        customShopItems = customShopItems.filter(x => x.id !== id);
+        delete shopChecked[id];
+        store.set("ny27_custom_shop", customShopItems);
+        store.set("ny27_shop_v2", shopChecked);
+        renderShopping();
+      });
+
+      document.getElementById("addCustomForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("customItemInput");
+        const text = inp.value.trim();
+        if (!text) return;
+        customShopItems.push({ id: "cust_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), text });
+        store.set("ny27_custom_shop", customShopItems);
+        inp.value = "";
+        renderShopping();
+        showSnack("Добавлено в список покупок");
+      });
+
+      function syncHideBoughtBtn() {
+        const btn = document.getElementById("hideBoughtBtn");
+        btn.classList.toggle("active", hideBought);
+        btn.textContent = hideBought ? "👁 Скрыть купленное: вкл" : "👁 Скрыть купленное: выкл";
+      }
+      document.getElementById("hideBoughtBtn").addEventListener("click", () => {
+        hideBought = !hideBought;
+        store.set("ny27_hide_bought", hideBought);
+        syncHideBoughtBtn();
+        document.querySelectorAll("#shopGrid .check-item").forEach(row => {
+          const cb = row.querySelector("input[type='checkbox']");
+          row.classList.toggle("hidden-done", hideBought && cb && cb.checked);
+        });
+      });
+
+      // Timeline rendering & delegation
+      function renderTimeline() {
+        const grid = document.getElementById("timelineGrid");
+        grid.innerHTML = TIMELINE.map(block => `
+          <div class="tl-card">
+            <h4>${escapeHtml(block.title)}</h4>
+            ${block.tasks.map(t => {
+              const isDone = Boolean(tlChecked[t.id]);
+              return `
+                <label class="check-item ${isDone ? "done" : ""}">
+                  <input type="checkbox" data-tid="${t.id}" ${isDone ? "checked" : ""} />
+                  <span class="check-item-text">${escapeHtml(t.text)}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("timelineGrid").addEventListener("change", (e) => {
+        const cb = e.target.closest("input[data-tid]");
+        if (!cb) return;
+        tlChecked[cb.dataset.tid] = cb.checked;
+        store.set("ny27_tl", tlChecked);
+        const row = cb.closest(".check-item");
+        if (row) row.classList.toggle("done", cb.checked);
+      });
+
+      // Modal logic
+      function syncModalMenuButton(recipeId) {
+        const inMenu = !excludedDishes[recipeId];
+        const btn = document.getElementById("modalMenuToggleBtn");
+        btn.classList.toggle("active", inMenu);
+        btn.textContent = inMenu ? "В меню ✓" : "+ Добавить в меню";
+      }
+
+      function updateModalStepCounter(r) {
+        let done = 0;
+        r.steps.forEach((_, idx) => {
+          if (stepChecked[`${r.id}_s_${idx}`]) done++;
+        });
+        document.getElementById("modalStepProgress").textContent = `${done}/${r.steps.length}`;
+      }
+
+      function openModal(id) {
+        const r = RECIPES.find(x => x.id === id);
+        if (!r) return;
+        currentRecipeId = id;
+
+        const img = document.getElementById("modalImg");
+        img.style.display = "block";
+        const oldFb = img.parentElement.querySelector(".img-fallback");
+        if (oldFb) oldFb.remove();
+        img.onerror = () => {
+          img.style.display = "none";
+          const fb = document.createElement("div");
+          fb.className = "img-fallback";
+          fb.textContent = r.emoji;
+          img.parentElement.prepend(fb);
+        };
+        img.src = r.img;
+        img.alt = r.title;
+
+        document.getElementById("modalTitle").textContent = r.title;
+        document.getElementById("modalMeta").textContent = `${r.catLabel} • ${r.time}`;
+        document.getElementById("modalDesc").textContent = r.desc;
+        document.getElementById("modalGuests").textContent = String(guests);
+        syncModalMenuButton(id);
+
+        renderModalLists(r);
+
+        const backdrop = document.getElementById("modalBackdrop");
+        const modal = document.getElementById("recipeModal");
+        backdrop.classList.add("open");
+        document.body.classList.add("modal-open");
+        modal.scrollTop = 0;
+        syncSnowLoop();
+      }
+
+      function renderModalLists(r) {
+        const ingEl = document.getElementById("modalIngredients");
+        ingEl.innerHTML = r.ingredients.map((it, idx) => {
+          const key = `${r.id}_${idx}`;
+          const isDone = Boolean(ingChecked[key]);
+          return `
+            <label class="check-item ${isDone ? "done" : ""}">
+              <input type="checkbox" data-ikey="${key}" ${isDone ? "checked" : ""} />
+              <span class="check-item-text">${escapeHtml(it.name)} — <strong>${escapeHtml(fmtRecipeIngredient(it))}</strong></span>
+            </label>
+          `;
+        }).join("");
+
+        const stepEl = document.getElementById("modalSteps");
+        stepEl.innerHTML = r.steps.map((st, idx) => {
+          const key = `${r.id}_s_${idx}`;
+          const isDone = Boolean(stepChecked[key]);
+          return `
+            <div class="step-item ${isDone ? "done" : ""}" data-skey="${key}" data-sidx="${idx}">
+              <span class="step-num">${isDone ? "✓" : idx + 1}</span>
+              <div class="step-body">
+                <div class="step-text">${escapeHtml(st.text)}</div>
+                ${st.timerMin ? `<button class="timer-btn" type="button" data-min="${st.timerMin}" data-lbl="${escapeHtml(st.timerLabel)}">⏲ Запустить таймер: ${st.timerMin} мин</button>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        updateModalStepCounter(r);
+      }
+
+      document.getElementById("modalIngredients").addEventListener("change", (e) => {
+        const cb = e.target.closest("input[data-ikey]");
+        if (!cb) return;
+        ingChecked[cb.dataset.ikey] = cb.checked;
+        store.set("ny27_ings", ingChecked);
+        const row = cb.closest(".check-item");
+        if (row) row.classList.toggle("done", cb.checked);
+      });
+
+      document.getElementById("modalSteps").addEventListener("click", (e) => {
+        const tBtn = e.target.closest(".timer-btn");
+        if (tBtn) {
+          e.stopPropagation();
+          addTimer(Number(tBtn.dataset.min) * 60, tBtn.dataset.lbl);
+          return;
+        }
+        const item = e.target.closest(".step-item");
+        if (!item || !currentRecipeId) return;
+        const key = item.dataset.skey;
+        const idx = Number(item.dataset.sidx);
+        const nextState = !stepChecked[key];
+        stepChecked[key] = nextState;
+        store.set("ny27_steps", stepChecked);
+        item.classList.toggle("done", nextState);
+        const badge = item.querySelector(".step-num");
+        if (badge) badge.textContent = nextState ? "✓" : String(idx + 1);
+        const r = RECIPES.find(x => x.id === currentRecipeId);
+        if (r) updateModalStepCounter(r);
+      });
+
+      document.getElementById("resetModalIngBtn").addEventListener("click", () => {
+        if (!currentRecipeId) return;
+        const r = RECIPES.find(x => x.id === currentRecipeId);
+        if (!r) return;
+        r.ingredients.forEach((_, idx) => delete ingChecked[`${r.id}_${idx}`]);
+        store.set("ny27_ings", ingChecked);
+        renderModalLists(r);
+      });
+
+      document.getElementById("resetModalStepsBtn").addEventListener("click", () => {
+        if (!currentRecipeId) return;
+        const r = RECIPES.find(x => x.id === currentRecipeId);
+        if (!r) return;
+        r.steps.forEach((_, idx) => delete stepChecked[`${r.id}_s_${idx}`]);
+        store.set("ny27_steps", stepChecked);
+        renderModalLists(r);
+      });
+
+      document.getElementById("modalMenuToggleBtn").addEventListener("click", () => {
+        if (currentRecipeId) toggleDishInMenu(currentRecipeId);
+      });
+
+      function stepModalRecipe(dir) {
+        if (!currentRecipeId) return;
+        const idx = RECIPES.findIndex(x => x.id === currentRecipeId);
+        if (idx === -1) return;
+        const nextIdx = (idx + dir + RECIPES.length) % RECIPES.length;
+        openModal(RECIPES[nextIdx].id);
+      }
+      document.getElementById("prevRecipeBtn").addEventListener("click", () => stepModalRecipe(-1));
+      document.getElementById("nextRecipeBtn").addEventListener("click", () => stepModalRecipe(1));
+
+      function closeModal() {
+        document.getElementById("modalBackdrop").classList.remove("open");
+        document.body.classList.remove("modal-open");
+        currentRecipeId = null;
+        syncSnowLoop();
+      }
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "modalBackdrop") closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!currentRecipeId) return;
+        if (e.key === "Escape") closeModal();
+        if (e.key === "ArrowLeft") stepModalRecipe(-1);
+        if (e.key === "ArrowRight") stepModalRecipe(1);
+      });
+
+      // Guest calculator (fast update without DOM lag while dragging)
+      function setGuests(val) {
+        guests = Math.min(16, Math.max(2, Number(val) || 5));
+        store.set("ny27_guests", guests);
+        document.getElementById("guestSlider").value = String(guests);
+        document.getElementById("guestCountLabel").textContent = String(guests);
+        document.getElementById("shopGuestMirror").textContent = String(guests);
+
+        // Update amounts in-place if already rendered, else full render
+        const agg = buildAggregatedShopping();
+        let updatedInPlace = agg.length > 0;
+        for (const item of agg) {
+          const span = document.querySelector(`[data-shop-amt="${item.id}"]`);
+          if (span) {
+            span.textContent = item.display;
+          } else {
+            updatedInPlace = false;
+            break;
+          }
+        }
+        if (!updatedInPlace) renderShopping();
+
+        if (currentRecipeId) {
+          document.getElementById("modalGuests").textContent = String(guests);
+          const r = RECIPES.find(x => x.id === currentRecipeId);
+          if (r) renderModalLists(r);
+        }
+      }
+      document.getElementById("guestSlider").addEventListener("input", (e) => setGuests(e.target.value));
+      document.getElementById("guestMinus").addEventListener("click", () => setGuests(guests - 1));
+      document.getElementById("guestPlus").addEventListener("click", () => setGuests(guests + 1));
+
+      // Filters
+      document.getElementById("filterBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll("#filterBar .pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderRecipes();
+      });
+
+      // Random dish & Toast generator
+      document.getElementById("randomDishBtn").addEventListener("click", () => {
+        const pool = RECIPES.filter(r => !excludedDishes[r.id]);
+        const source = pool.length ? pool : RECIPES;
+        const pick = source[Math.floor(Math.random() * source.length)];
+        openModal(pick.id);
+        showSnack(`🎲 Выпало: ${pick.title}`);
+      });
+
+      let lastToastIdx = -1;
+      document.getElementById("newToastBtn").addEventListener("click", () => {
+        let idx = Math.floor(Math.random() * TOASTS.length);
+        if (idx === lastToastIdx) idx = (idx + 1) % TOASTS.length;
+        lastToastIdx = idx;
+        document.getElementById("toastDisplay").textContent = TOASTS[idx];
+      });
+
+      // Bulletproof clipboard copy (works on file://, http://, and https://)
+      function fallbackCopyText(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      document.getElementById("copyShopBtn").addEventListener("click", async () => {
+        const agg = buildAggregatedShopping();
+        const lines = [`🎄 Список покупок — Новогодний стол 2027 (на ${guests} чел.)`, ""];
+        for (const cat of SHOP_CAT_META) {
+          if (cat.key === "custom") {
+            if (!customShopItems.length) continue;
+            lines.push(cat.title);
+            customShopItems.forEach(ci => {
+              lines.push(`${shopChecked[ci.id] ? "✅" : "⬜"} ${ci.text}`);
+            });
+            lines.push("");
+            continue;
+          }
+          const items = agg.filter(x => x.cat === cat.key);
+          if (!items.length) continue;
+          lines.push(cat.title);
+          items.forEach(it => {
+            lines.push(`${shopChecked[it.id] ? "✅" : "⬜"} ${it.name} — ${it.display}`);
+          });
+          lines.push("");
+        }
+        const text = lines.join("\n").trim();
+
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          } catch (e) {
+            copied = false;
+          }
+        }
+        if (!copied) {
+          copied = fallbackCopyText(text);
+        }
+        showSnack(copied ? "📋 Список покупок скопирован в буфер обмена!" : "Не удалось скопировать список.");
+      });
+
+      document.getElementById("resetShopBtn").addEventListener("click", () => {
+        shopChecked = {};
+        store.set("ny27_shop_v2", shopChecked);
+        renderShopping();
+        showSnack("Отметки в списке покупок сброшены");
+      });
+
+      document.getElementById("resetTimelineBtn").addEventListener("click", () => {
+        tlChecked = {};
+        store.set("ny27_tl", tlChecked);
+        renderTimeline();
+        showSnack("План подготовки сброшен");
+      });
+
+      // Multi-timer system (wall-clock accurate, supports pause/resume & +1 min)
+      let audioCtx = null;
+      function playChime() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.value = freq;
+            const start = audioCtx.currentTime + i * 0.18;
+            gain.gain.setValueAtTime(0.18, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.47);
+          });
+        } catch (e) {}
+      }
+
+      let timers = [];
+      let timerTickId = null;
+
+      function fmtSeconds(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const rem = s % 60;
+        if (h > 0) {
+          return `${h}:${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+        }
+        return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      }
+
+      function addTimer(seconds, label) {
+        const secs = Math.max(5, Math.round(Number(seconds) || 60));
+        const id = "tm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
+        timers.push({
+          id,
+          label: label || "Кухонный таймер",
+          endTime: Date.now() + secs * 1000,
+          remainingSec: secs,
+          paused: false,
+          finished: false
+        });
+        renderTimersDock();
+        ensureTimerLoop();
+        showSnack(`⏲ Запущен таймер: ${label || "Кухонный таймер"}`);
+      }
+
+      function ensureTimerLoop() {
+        if (timerTickId) return;
+        timerTickId = setInterval(() => {
+          if (!timers.length) {
+            clearInterval(timerTickId);
+            timerTickId = null;
+            return;
+          }
+          const now = Date.now();
+          let needFullRender = false;
+          for (const t of timers) {
+            if (t.paused || t.finished) continue;
+            const left = Math.max(0, Math.ceil((t.endTime - now) / 1000));
+            t.remainingSec = left;
+            if (left <= 0) {
+              t.finished = true;
+              needFullRender = true;
+              playChime();
+              showSnack(`🔔 Таймер готов: ${t.label}!`);
+            } else {
+              const disp = document.querySelector(`[data-tdisp="${t.id}"]`);
+              if (disp) disp.textContent = fmtSeconds(left);
+            }
+          }
+          if (needFullRender) renderTimersDock();
+        }, 400);
+      }
+
+      function renderTimersDock() {
+        const dock = document.getElementById("timersDock");
+        dock.innerHTML = timers.map(t => `
+          <div class="timer-card ${t.finished ? "finished" : ""}" data-tid-card="${t.id}">
+            <div>
+              <div class="t-lbl">${escapeHtml(t.label)} ${t.finished ? "— ГОТОВО!" : ""}</div>
+              <div class="t-time" data-tdisp="${t.id}">${fmtSeconds(t.remainingSec)}</div>
+            </div>
+            <div class="t-actions">
+              ${!t.finished ? `<button type="button" class="t-mini-btn" data-tact="toggle" data-id="${t.id}">${t.paused ? "▶" : "⏸"}</button>` : ""}
+              <button type="button" class="t-mini-btn" data-tact="plus" data-id="${t.id}" title="Добавить 1 минуту">+1м</button>
+              <button type="button" class="t-mini-btn" data-tact="close" data-id="${t.id}" aria-label="Закрыть таймер">×</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("timersDock").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-tact]");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const act = btn.dataset.tact;
+        const t = timers.find(x => x.id === id);
+        if (!t) return;
+
+        if (act === "close") {
+          timers = timers.filter(x => x.id !== id);
+        } else if (act === "toggle") {
+          if (t.paused) {
+            t.paused = false;
+            t.endTime = Date.now() + t.remainingSec * 1000;
+          } else {
+            t.remainingSec = Math.max(1, Math.ceil((t.endTime - Date.now()) / 1000));
+            t.paused = true;
+          }
+        } else if (act === "plus") {
+          t.finished = false;
+          if (t.paused) {
+            t.remainingSec += 60;
+          } else {
+            const base = Math.max(Date.now(), t.endTime);
+            t.endTime = base + 60 * 1000;
+            t.remainingSec = Math.ceil((t.endTime - Date.now()) / 1000);
+          }
+        }
+        renderTimersDock();
+        ensureTimerLoop();
+      });
+
+      document.getElementById("startCustomTimerBtn").addEventListener("click", () => {
+        const inp = document.getElementById("customTimerMin");
+        const mins = Math.min(240, Math.max(1, Number(inp.value) || 10));
+        inp.value = String(mins);
+        addTimer(mins * 60, `Таймер (${mins} мин)`);
+      });
+
+      // Snow animation: pauses completely when toggled off, hidden tab, or modal open
+      const canvas = document.getElementById("snow");
+      const ctx = canvas.getContext("2d");
+      let snowOn = Boolean(store.get("ny27_snow", true));
+      let snowRaf = null;
+      let flakes = [];
+
+      function resizeSnow() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        flakes = Array.from({ length: 45 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.3 + 0.9,
+          d: Math.random() * 0.75 + 0.35,
+          w: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function drawSnowFrame() {
+        snowRaf = null;
+        if (!snowOn || document.hidden || currentRecipeId !== null) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "rgba(255, 250, 235, 0.68)";
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d;
+          f.x += Math.sin(f.w) * 0.4;
+          f.w += 0.014;
+          if (f.y > canvas.height + 5) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
+        }
+        ctx.fill();
+        snowRaf = requestAnimationFrame(drawSnowFrame);
+      }
+
+      function syncSnowLoop() {
+        const btn = document.getElementById("snowToggle");
+        btn.classList.toggle("active", snowOn);
+        btn.textContent = snowOn ? "❄️ Снег: вкл" : "❄️ Снег: выкл";
+        if (!snowOn) {
+          if (snowRaf) { cancelAnimationFrame(snowRaf); snowRaf = null; }
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          return;
+        }
+        if (!document.hidden && currentRecipeId === null && !snowRaf) {
+          snowRaf = requestAnimationFrame(drawSnowFrame);
+        }
+      }
+
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resizeSnow, 150);
+      });
+      document.addEventListener("visibilitychange", syncSnowLoop);
+
+      document.getElementById("snowToggle").addEventListener("click", () => {
+        snowOn = !snowOn;
+        store.set("ny27_snow", snowOn);
+        syncSnowLoop();
+      });
+
+      // Boot
+      resizeSnow();
+      syncHideBoughtBtn();
+      renderRecipes();
+      renderShopping();
+      renderTimeline();
+      setGuests(guests);
+      syncSnowLoop();
+    })();
+  </script>
+</body>
+</html>
